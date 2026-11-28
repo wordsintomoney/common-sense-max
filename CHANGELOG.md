@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the `common-sense-max` skill. Newest first. The version number is also shown near the top of `skills/common-sense-max/SKILL.md`.
+All notable changes to the `common-sense-max` skill. Newest first. The version number is also shown near the top of `common-sense-max/SKILL.md`.
 
 ## 1.2.0 (2026-11-28)
 - Handoffs now carry their own means: when the assistant has to hand you a step only you can do (for example re-uploading a skill), it must include the direct link, file or exact steps in the same message, and say what the step changes and what it does not.
