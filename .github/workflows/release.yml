@@ -1,0 +1,39 @@
+name: Release
+
+# Publishes a GitHub Release whenever a version tag like v1.3.0 is pushed.
+# Notes come from the matching section of CHANGELOG.md; the install ZIP is built from SKILL.md.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version tag to release from main, e.g. v1.2.0 (the tag is created for you)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ZIP and notes
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          v="${TAG#v}"
+          mkdir -p dist/common-sense-max
+          cp common-sense-max/SKILL.md dist/common-sense-max/
+          (cd dist && zip -qr ../common-sense-max.zip common-sense-max)
+          awk -v v="$v" '/^## /{p=index($0,"## "v" ")==1} p' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "See CHANGELOG.md" > notes.md
+          cat >> notes.md <<'NOTE'
+
+          **Install:** download `common-sense-max.zip` below (don't unzip it) and upload it in Claude under Settings > Capabilities > Skills.
+          NOTE
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" common-sense-max.zip --target "$GITHUB_SHA" --title "common-sense-max $TAG" --notes-file notes.md
