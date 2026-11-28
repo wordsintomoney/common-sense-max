@@ -1,4 +1,4 @@
-# common-sense-max (current version: 1.2.0)
+# common-sense-max (current version: 1.3.0)
 
 **What it is:** a skill (a set of instructions) that makes an AI assistant work the way a sensible person would. It does the task instead of describing a plan, uses what it already has instead of asking you, never invents facts, checks the real result before saying "done", and when it needs your OK it asks a one-line yes/no instead of handing you chores. It also covers researching with sources and teaching step by step.
 
@@ -15,7 +15,7 @@ https://github.com/wordsintomoney/common-sense-max/raw/main/common-sense-max/SKI
 
 (Claude needs a ZIP containing a folder named `common-sense-max` that holds `SKILL.md`. The ZIP above is already built that way. If you only have the plain `SKILL.md`, put it in a folder called `common-sense-max` and zip that folder.)
 
-Which version you have: it is printed near the top of `SKILL.md`, under the title ("Version 1.2.0"). Compare it with the latest on the [Releases page](https://github.com/wordsintomoney/common-sense-max/releases).
+Which version you have: it is printed near the top of `SKILL.md`, under the title ("Version 1.3.0"). Compare it with the latest on the [Releases page](https://github.com/wordsintomoney/common-sense-max/releases).
 
 ### Get notified when there's a new version
 1. Open https://github.com/wordsintomoney/common-sense-max (you need a free GitHub account).
